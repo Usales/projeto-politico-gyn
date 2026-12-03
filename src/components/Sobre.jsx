@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Eye, BriefcaseBusiness, Scale, Volume2 } from "lucide-react";
+import { Eye, BriefcaseBusiness, Scale, GraduationCap, Volume2 } from "lucide-react";
 import { useConsentimento } from "../lib/consentimento";
 import AvisoTerceiros from "./AvisoTerceiros";
 
@@ -22,6 +22,14 @@ const valores = [
     titulo: "Reformas responsáveis",
     texto: "Respeito à lei, eficiência administrativa e mudanças com resultados concretos.",
     icon: Scale,
+  },
+  {
+    titulo: "Formações",
+    icon: GraduationCap,
+    itens: [
+      { curso: "Engenheiro de Software", instituicao: "SENAI" },
+      { curso: "Segurança Pública", instituicao: "SENSU" },
+    ],
   },
 ];
 
@@ -156,9 +164,25 @@ export default function Sobre() {
                   </h3>
                 </div>
 
-                <p className="mt-2 text-sm leading-relaxed text-white/70">
-                  {valor.texto}
-                </p>
+                {valor.itens ? (
+                  <ul className="mt-3 space-y-2">
+                    {valor.itens.map((item) => (
+                      <li
+                        key={item.curso}
+                        className="flex items-baseline justify-between gap-3 border-b border-white/10 pb-2 last:border-0 last:pb-0"
+                      >
+                        <span className="text-sm text-white/80">{item.curso}</span>
+                        <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-gold-400">
+                          {item.instituicao}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">
+                    {valor.texto}
+                  </p>
+                )}
               </motion.article>
             );
           })}

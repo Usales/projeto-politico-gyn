@@ -29,14 +29,15 @@ const ICONE_CATEGORIA = {
 // ponytail: estático no site; se virar fluxo admin, migrar para a tabela documentos
 const DOCUMENTOS_LOCAIS = [
   {
-    id: "local-revitalizacao-urbanistica",
-    titulo: "Projeto Revitalização Urbanística",
+    id: "local-revitalizacao-urbanistica-florestal",
+    titulo: "Projeto Revitalização Urbanística Florestal",
     descricao:
       "Proposta de revitalização de área pública abandonada no Residencial Havaí e Santo Hilário I, com praça, lago artificial, playground e academia ao ar livre.",
     categoria: "Mobilidade Urbana",
     status: "Proposta para discussão legislativa",
     pdf_url: "/documentos/projeto-revitalizacao-urbanistica.pdf",
-    dificuldade: "Moderada",
+    imagem_url: "/images/projeto-revitalizacao-urbanistica.jpg",
+    dificuldade: "Muito difícil",
     analise:
       "O projeto prevê investimento via mandato e emendas parlamentares, com respaldo em programas municipais de adoção de áreas verdes. Exige estudo geológico, terraplanagem e prazo estimado de 1 a 2 anos.",
     caracteristicas: [
@@ -58,9 +59,86 @@ const DOCUMENTOS_LOCAIS = [
     ],
     publicado: true,
   },
+  {
+    id: "local-revitalizacao-urbanistica-escolar",
+    titulo: "Projeto Revitalização Urbanística Escolar",
+    descricao:
+      "Proposta comunitária de revitalização estrutural, paisagística e de segurança no entorno da Escola Municipal Virgínia Goiânia.",
+    categoria: "Mobilidade Urbana",
+    status: "Proposta para discussão legislativa",
+    pdf_url: "/documentos/projeto-revitalizacao-urbanistica-escolar.pdf",
+    imagem_url: "/images/projeto-revitalizacao-urbanistica-escolar.jpg",
+    dificuldade: "Muito difícil",
+    analise:
+      "A proposta depende de autorização da direção escolar e dos órgãos municipais. Prevê vistoria técnica, melhorias na fachada, portões, iluminação, calçadas, paisagismo e travessia de pedestres, com prestação de contas pública.",
+    caracteristicas: [
+      {
+        titulo: "Objetivo",
+        descricao:
+          "Revitalizar a fachada e o entorno escolar para reforçar acolhimento, segurança e pertencimento de estudantes, famílias e profissionais.",
+      },
+      {
+        titulo: "Característica principal",
+        descricao:
+          "Pintura e recuperação de muros, revisão de portões, identificação visual, iluminação externa, canteiros, calçadas e sinalização de travessia.",
+      },
+      {
+        titulo: "Responsabilidade e viabilidade",
+        descricao:
+          "Execução apenas com autorizações cabíveis, acompanhamento dos órgãos competentes e critérios públicos de contratação e prestação de contas.",
+      },
+    ],
+    publicado: true,
+  },
+  {
+    id: "local-revitalizacao-urbanistica-saude",
+    titulo: "Projeto Revitalização Urbanística Sanitária",
+    descricao:
+      "Plano de revitalização, manutenção e acompanhamento do Centro de Saúde da Família (CSF) Santo Hilário, em Goiânia.",
+    categoria: "Mobilidade Urbana",
+    status: "Proposta para discussão legislativa",
+    pdf_url: "/documentos/projeto-revitalizacao-urbanistica-saude.pdf",
+    imagem_url: "/images/projeto-revitalizacao-urbanistica-saude.jpg",
+    dificuldade: "Muito difícil",
+    analise:
+      "Documento técnico-propositivo para a Secretaria Municipal de Saúde. Exige vistoria técnica, autorizações oficiais e rotina mensal de acompanhamento de estoques, insumos e condições operacionais.",
+    caracteristicas: [
+      {
+        titulo: "Objetivo",
+        descricao:
+          "Recuperar a estrutura física do CSF Santo Hilário, qualificar o entorno e garantir circulação segura e acessível para o atendimento à população.",
+      },
+      {
+        titulo: "Característica principal",
+        descricao:
+          "Intervenções em calçada, acesso, fachada, identificação, acessibilidade e organização operacional, com monitoramento periódico de insumos.",
+      },
+      {
+        titulo: "Responsabilidade e viabilidade",
+        descricao:
+          "Encaminhamento à SMS e órgãos competentes, com confirmação de dados cadastrais e execução condicionada a autorização e vistoria técnica.",
+      },
+    ],
+    publicado: true,
+  },
 ];
 
-function MiniaturaPDF({ titulo, temPdf }) {
+function MiniaturaPDF({ titulo, temPdf, imagem }) {
+  if (imagem) {
+    return (
+      <div className="relative h-52 overflow-hidden rounded-t-xl bg-[#e9edf3]">
+        <img
+          src={imagem}
+          alt={titulo}
+          className="h-full w-full object-cover object-center"
+        />
+        <span className="absolute bottom-3 right-3 rounded-md bg-red-600 px-2 py-1 text-xs font-bold text-white">
+          {temPdf ? "PDF" : "SEM PDF"}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-t-xl bg-[#e9edf3] p-5">
       <div className="relative h-full w-36 rotate-[-2deg] rounded-sm border border-gray-300 bg-white p-3 shadow-xl">
@@ -251,7 +329,6 @@ function ModalProjeto({ projeto, fechar }) {
 
 export default function Projetos() {
   const [documentos, setDocumentos] = useState([]);
-  const [categoria, setCategoria] = useState("Todos");
   const [busca, setBusca] = useState("");
   const [selecionado, setSelecionado] = useState(null);
   const [carregando, setCarregando] = useState(true);
@@ -320,21 +397,11 @@ export default function Projetos() {
     };
   }, [selecionado]);
 
-  const categorias = useMemo(
-    () => [
-      "Todos",
-      ...new Set(documentos.map((item) => item.categoria).filter(Boolean)),
-    ],
-    [documentos]
-  );
-
   const documentosFiltrados = useMemo(() => {
     const termo = busca.toLowerCase().trim();
+    if (!termo) return documentos;
 
     return documentos.filter((documento) => {
-      const correspondeCategoria =
-        categoria === "Todos" || documento.categoria === categoria;
-
       const texto = [
         documento.titulo,
         documento.descricao,
@@ -345,9 +412,9 @@ export default function Projetos() {
         .join(" ")
         .toLowerCase();
 
-      return correspondeCategoria && texto.includes(termo);
+      return texto.includes(termo);
     });
-  }, [documentos, categoria, busca]);
+  }, [documentos, busca]);
 
   return (
     <main className="min-h-screen bg-[#070f23] pb-20 pt-32 text-white">
@@ -367,25 +434,7 @@ export default function Projetos() {
           </p>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="flex flex-wrap gap-2">
-            {categorias.map((item) => (
-              <button
-                type="button"
-                key={item}
-                onClick={() => setCategoria(item)}
-                aria-pressed={categoria === item}
-                className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
-                  categoria === item
-                    ? "border-[#f5b82e] bg-[#f5b82e] text-[#101827]"
-                    : "border-white/15 bg-white/5 text-slate-300 hover:border-[#f5b82e]/60"
-                }`}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-
+        <div className="mt-10">
           <label className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 md:max-w-sm">
             <Search size={19} className="shrink-0 text-slate-400" />
             <input
@@ -430,6 +479,7 @@ export default function Projetos() {
                   <MiniaturaPDF
                     titulo={projeto.titulo}
                     temPdf={Boolean(projeto.pdf_url)}
+                    imagem={projeto.imagem_url}
                   />
 
                   <div className="p-5">
@@ -476,7 +526,7 @@ export default function Projetos() {
                   Nenhum documento encontrado
                 </h2>
                 <p className="mt-2 text-sm text-slate-400">
-                  Tente outro termo ou selecione uma categoria diferente.
+                  Tente outro termo de busca.
                 </p>
               </div>
             )}
