@@ -38,7 +38,7 @@ const acompanhar = [
     path: "/bairros",
   },
   {
-    label: "Projetos de Lei",
+    label: "Projetos",
     id: "projetos",
     path: "/projetos",
   },

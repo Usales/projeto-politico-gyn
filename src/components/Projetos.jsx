@@ -26,6 +26,40 @@ const ICONE_CATEGORIA = {
   "Desenvolvimento Econômico": Scale,
 };
 
+// ponytail: estático no site; se virar fluxo admin, migrar para a tabela documentos
+const DOCUMENTOS_LOCAIS = [
+  {
+    id: "local-revitalizacao-urbanistica",
+    titulo: "Projeto Revitalização Urbanística",
+    descricao:
+      "Proposta de revitalização de área pública abandonada no Residencial Havaí e Santo Hilário I, com praça, lago artificial, playground e academia ao ar livre.",
+    categoria: "Mobilidade Urbana",
+    status: "Proposta para discussão legislativa",
+    pdf_url: "/documentos/projeto-revitalizacao-urbanistica.pdf",
+    dificuldade: "Moderada",
+    analise:
+      "O projeto prevê investimento via mandato e emendas parlamentares, com respaldo em programas municipais de adoção de áreas verdes. Exige estudo geológico, terraplanagem e prazo estimado de 1 a 2 anos.",
+    caracteristicas: [
+      {
+        titulo: "Objetivo",
+        descricao:
+          "Revitalizar área pública de 11.870,45 m² abandonada há 22 anos, transformando-a em praça com lazer, esporte e preservação ambiental.",
+      },
+      {
+        titulo: "Característica principal",
+        descricao:
+          "Lago artificial, pistas de caminhada, playground infantil e academia a céu aberto, com valorização do entorno e melhoria do microclima.",
+      },
+      {
+        titulo: "Responsabilidade e viabilidade",
+        descricao:
+          "Execução com recursos do mandato e articulação de verbas públicas, iniciando por estudo geológico e poço artesiano.",
+      },
+    ],
+    publicado: true,
+  },
+];
+
 function MiniaturaPDF({ titulo, temPdf }) {
   return (
     <div className="relative flex h-52 items-center justify-center overflow-hidden rounded-t-xl bg-[#e9edf3] p-5">
@@ -231,7 +265,8 @@ export default function Projetos() {
       setErro("");
 
       if (!supabase) {
-        setErro("Não foi possível conectar ao sistema de documentos.");
+        if (!ativo) return;
+        setDocumentos(DOCUMENTOS_LOCAIS);
         setCarregando(false);
         return;
       }
@@ -247,9 +282,10 @@ export default function Projetos() {
       if (!ativo) return;
 
       if (error) {
-        setErro("Não foi possível carregar os documentos. Tente novamente mais tarde.");
+        setErro("Não foi possível carregar os documentos remotos. Exibindo os disponíveis no site.");
+        setDocumentos(DOCUMENTOS_LOCAIS);
       } else {
-        setDocumentos(data || []);
+        setDocumentos([...DOCUMENTOS_LOCAIS, ...(data || [])]);
       }
 
       setCarregando(false);
@@ -322,7 +358,7 @@ export default function Projetos() {
           </span>
 
           <h1 className="font-display mt-4 text-4xl font-extrabold sm:text-5xl lg:text-6xl">
-            Projetos de <span className="text-[#f5b82e]">Lei</span>
+            Projetos
           </h1>
 
           <p className="mt-5 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg">
