@@ -121,6 +121,37 @@ const DOCUMENTOS_LOCAIS = [
     ],
     publicado: true,
   },
+  {
+    id: "local-plano-zeladoria-havai-santo-hilario",
+    titulo: "Plano de Zeladoria – Havaí, Santo Hilário e Av. Sebastião de Figueiredo",
+    descricao:
+      "Mapeamento participativo e correção de calçadas, buracos, iluminação, placas e faixas, com padronização da Av. Sebastião de Figueiredo até o Mercado Barbosa.",
+    categoria: "Mobilidade Urbana",
+    status: "Proposta para discussão legislativa",
+    pdf_url: "/documentos/projeto-plano-zeladoria-havai-santo-hilario.pdf",
+    imagem_url: "/images/projeto-plano-zeladoria-havai-santo-hilario.jpg",
+    dificuldade: "Muito difícil",
+    analise:
+      "Orçamento estimado em torno de R$ 2,14 milhões em 8 meses, partindo de mapeamento com associações. A execução das obras cabe ao Executivo municipal; o mandato atua por indicação, emenda e fiscalização, com termos de anuência para calçadas particulares.",
+    caracteristicas: [
+      {
+        titulo: "Objetivo",
+        descricao:
+          "Mapear Havaí, Santuário e bairros próximos e corrigir terra na rua, calçadas ausentes ou desniveladas, mato, buracos, iluminação, placas e faixas apagadas.",
+      },
+      {
+        titulo: "Característica principal",
+        descricao:
+          "Calçada padrão cinza com piso tátil e rampas na avenida (dois lados), além de capina térmica, fechamento de buracos e reforço de iluminação e sinalização.",
+      },
+      {
+        titulo: "Responsabilidade e viabilidade",
+        descricao:
+          "Fase 1 barata e visível (mapeamento, capina, buracos, luz e placas); fases seguintes nos bairros e na avenida, com cotações reais e respaldo legal antes da contratação.",
+      },
+    ],
+    publicado: true,
+  },
 ];
 
 function MiniaturaPDF({ titulo, temPdf, imagem }) {
