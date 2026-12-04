@@ -15,6 +15,10 @@ import {
   ShieldCheck,
   LoaderCircle,
   AlertCircle,
+  Trees,
+  GraduationCap,
+  HeartPulse,
+  Wrench,
 } from "lucide-react";
 import { supabase } from "../lib/supabase";
 
@@ -24,6 +28,10 @@ const ICONE_CATEGORIA = {
   "Mobilidade Urbana": Landmark,
   Transparência: Eye,
   "Desenvolvimento Econômico": Scale,
+  "Áreas Verdes": Trees,
+  Educação: GraduationCap,
+  Saúde: HeartPulse,
+  Infraestrutura: Wrench,
 };
 
 // ponytail: estático no site; se virar fluxo admin, migrar para a tabela documentos
@@ -33,7 +41,7 @@ const DOCUMENTOS_LOCAIS = [
     titulo: "Projeto Revitalização Urbanística Florestal",
     descricao:
       "Proposta de revitalização de área pública abandonada no Residencial Havaí e Santo Hilário I, com praça, lago artificial, playground e academia ao ar livre.",
-    categoria: "Mobilidade Urbana",
+    categoria: "Áreas Verdes",
     status: "Proposta para discussão legislativa",
     pdf_url: "/documentos/projeto-revitalizacao-urbanistica.pdf",
     imagem_url: "/images/projeto-revitalizacao-urbanistica.jpg",
@@ -64,7 +72,7 @@ const DOCUMENTOS_LOCAIS = [
     titulo: "Projeto Revitalização Urbanística Escolar",
     descricao:
       "Proposta comunitária de revitalização estrutural, paisagística e de segurança no entorno da Escola Municipal Virgínia Goiânia.",
-    categoria: "Mobilidade Urbana",
+    categoria: "Educação",
     status: "Proposta para discussão legislativa",
     pdf_url: "/documentos/projeto-revitalizacao-urbanistica-escolar.pdf",
     imagem_url: "/images/projeto-revitalizacao-urbanistica-escolar.jpg",
@@ -95,7 +103,7 @@ const DOCUMENTOS_LOCAIS = [
     titulo: "Projeto Revitalização Urbanística Sanitária",
     descricao:
       "Plano de revitalização, manutenção e acompanhamento do Centro de Saúde da Família (CSF) Santo Hilário, em Goiânia.",
-    categoria: "Mobilidade Urbana",
+    categoria: "Saúde",
     status: "Proposta para discussão legislativa",
     pdf_url: "/documentos/projeto-revitalizacao-urbanistica-saude.pdf",
     imagem_url: "/images/projeto-revitalizacao-urbanistica-saude.jpg",
@@ -126,7 +134,7 @@ const DOCUMENTOS_LOCAIS = [
     titulo: "Plano de Zeladoria – Havaí, Santo Hilário e Av. Sebastião de Figueiredo",
     descricao:
       "Mapeamento participativo e correção de calçadas, buracos, iluminação, placas e faixas, com padronização da Av. Sebastião de Figueiredo até o Mercado Barbosa.",
-    categoria: "Mobilidade Urbana",
+    categoria: "Infraestrutura",
     status: "Proposta para discussão legislativa",
     pdf_url: "/documentos/projeto-plano-zeladoria-havai-santo-hilario.pdf",
     imagem_url: "/images/projeto-plano-zeladoria-havai-santo-hilario.jpg",
