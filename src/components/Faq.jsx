@@ -37,7 +37,7 @@ const perguntas = [
   },
   {
     q: "Você pretende reduzir os impostos?",
-    a: "Defendo uma tributação municipal justa, transparente e compatível com o desenvolvimento econômico. Reduções precisam considerar a legislação, o orçamento e a continuidade dos serviços essenciais. Minha prioridade é combater desperdícios, simplificar procedimentos e avaliar medidas fiscalmente responsáveis.",
+    a: "Sim, concordo. Defendo uma tributação municipal baixa para favorecer o comércio, o comerciante e o cliente — que não empurre a conta no peito do contribuinte, seja ele funcionário ou empreendedor.",
     icon: Scale,
   },
   {
