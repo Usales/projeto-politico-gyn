@@ -32,7 +32,7 @@ const perguntas = [
   },
   {
     q: "Você faz parte de algum partido?",
-    a: "Minha posição política não se resume à filiação partidária. Uma eventual escolha partidária deve considerar a compatibilidade de princípios, propostas e compromissos públicos. Informações sobre filiação serão comunicadas com transparência quando houver uma definição.",
+    a: "Faço parte do Partido Missão. O foco é o bem do cidadão e a economia: garantir ao trabalhador o direito aos frutos do seu esforço, com baixa carga tributária e segurança para manter tudo o que conquistar.",
     icon: ShieldCheck,
   },
   {

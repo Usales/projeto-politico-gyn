@@ -99,6 +99,37 @@ const DOCUMENTOS_LOCAIS = [
     publicado: true,
   },
   {
+    id: "local-revitalizacao-cmei-santo-hilario",
+    titulo: "Projeto Revitalização CMEI Santo Hilário",
+    descricao:
+      "Proposta de reutilização e revitalização da frente do CMEI Bairro Santo Hilário: piso de concreto, acessibilidade, estacionamento demarcado, canteiro e organização do lixo.",
+    categoria: "Educação",
+    status: "Proposta para discussão legislativa",
+    pdf_url: "/documentos/projeto-revitalizacao-cmei-santo-hilario.pdf",
+    imagem_url: "/images/projeto-revitalizacao-cmei-santo-hilario.jpg",
+    dificuldade: "Muito difícil",
+    analise:
+      "Intervenção estimada em cerca de 216 m² na frente da unidade. Medidas e orçamento precisam de confirmação in loco e cotações. A cobertura tensionada fica para fase 2; o concreto concentra-se no piso e nas sapatas.",
+    caracteristicas: [
+      {
+        titulo: "Objetivo",
+        descricao:
+          "Acabar com terra, lama, estacionamento desordenado e lixo na porta do CMEI, com entrada digna e acessível para crianças e famílias.",
+      },
+      {
+        titulo: "Característica principal",
+        descricao:
+          "Piso de concreto com vagas demarcadas (incluindo PcD), piso tátil, meio-fio recuperado, canteiro ao longo do mural, lixeiras/abrigo de lixo e cobertura tensionada na fase 2.",
+      },
+      {
+        titulo: "Responsabilidade e viabilidade",
+        descricao:
+          "Execução condicionada a autorização da SME/unidade, vistoria técnica, orçamentos reais e articulação com o Executivo via indicação e emenda.",
+      },
+    ],
+    publicado: true,
+  },
+  {
     id: "local-revitalizacao-urbanistica-saude",
     titulo: "Projeto Revitalização Urbanística Sanitária",
     descricao:
@@ -156,6 +187,37 @@ const DOCUMENTOS_LOCAIS = [
         titulo: "Responsabilidade e viabilidade",
         descricao:
           "Fase 1 barata e visível (mapeamento, capina, buracos, luz e placas); fases seguintes nos bairros e na avenida, com cotações reais e respaldo legal antes da contratação.",
+      },
+    ],
+    publicado: true,
+  },
+  {
+    id: "local-revitalizacao-pontos-de-onibus-santo-hilario",
+    titulo: "Projeto Revitalização dos Pontos de Ônibus – Santo Hilário e região",
+    descricao:
+      "Padrão de revitalização dos pontos de ônibus no Santo Hilário, Residencial Havaí e Av. Sebastião de Figueiredo: abrigo, banco, calçada, luz, placa e lixeira.",
+    categoria: "Mobilidade Urbana",
+    status: "Proposta para discussão legislativa",
+    pdf_url: "/documentos/projeto-revitalizacao-pontos-de-onibus-santo-hilario.pdf",
+    imagem_url: "/images/projeto-revitalizacao-pontos-de-onibus-santo-hilario.jpg",
+    dificuldade: "Muito difícil",
+    analise:
+      "Proposta ligada ao Plano de Zeladoria. Parte da rede metropolitana ainda sem abrigo; a instalação plena depende de concessionárias, CMTC/RMTC e cumprimento de decisões judiciais. O mandato prioriza mapeamento, padrão fiscalizável e cobrança ponto a ponto.",
+    caracteristicas: [
+      {
+        titulo: "Objetivo",
+        descricao:
+          "Tirar o morador do sol, da chuva e do escuro, com pontos seguros, acessíveis e fáceis de reconhecer no bairro.",
+      },
+      {
+        titulo: "Característica principal",
+        descricao:
+          "Abrigo e banco, calçada com piso tátil, LED, placa de linhas/horários com QR da RMTC, lixeira, faixa de travessia e pintura padronizada.",
+      },
+      {
+        titulo: "Responsabilidade e viabilidade",
+        descricao:
+          "Levantamento local das linhas e pontos, indicação ao Executivo e cobrança das concessionárias; obras de entorno articulado à zeladoria do mandato.",
       },
     ],
     publicado: true,
